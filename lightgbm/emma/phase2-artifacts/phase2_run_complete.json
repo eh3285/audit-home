@@ -1,0 +1,75 @@
+{
+  "completed_utc": "2026-12-06T23:48:36.923059+00:00",
+  "status": "Completed Phase 2 frozen-model missingness stress test",
+  "repository": "https://github.com/eh3285/audit-home.git",
+  "repository_revision": "2d45b8fc933b00f03bf6fea7e209147b3706c75f",
+  "phase0_reference_n": 307511,
+  "analyzed_n": 307511,
+  "pilot_subset": false,
+  "n_frozen_fold_models": 5,
+  "n_model_features": 486,
+  "fold_prediction_replay_max_abs_error": 9.974659986866641e-17,
+  "retrained_model": false,
+  "recomputed_shap": false,
+  "feature_matrix_rebuilt_from_raw_eight_files": true,
+  "preprocessing_source_cell_indices": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "raw_data_dir": "/content",
+  "seed": 67,
+  "large_change_threshold": 0.05,
+  "secondary_change_threshold": 0.02,
+  "bootstrap_draws": 300,
+  "min_group_n_for_tests": 100,
+  "baseline_std_fill": 0.15100800031202544,
+  "scenario_std_fills": {
+    "remove_EXT_SOURCE_1": 0.14348814791373704,
+    "remove_EXT_SOURCE_2": 0.14725809623811603,
+    "remove_EXT_SOURCE_3": 0.14100191820071506,
+    "remove_all_EXT_SOURCES": null
+  },
+  "baseline_performance": {
+    "roc_auc": 0.7958981748661821,
+    "average_precision": 0.2916650261300696,
+    "brier": 0.0653157887572827,
+    "log_loss": 0.23412573238818343
+  },
+  "scenario_names": [
+    "remove_EXT_SOURCE_1",
+    "remove_EXT_SOURCE_2",
+    "remove_EXT_SOURCE_3",
+    "remove_all_EXT_SOURCES"
+  ],
+  "limitations": [
+    "Out-of-fold models had access to the held-out fold labels for early stopping in Phase 0.",
+    "Features and imputation constants were originally computed jointly over training and competition test rows.",
+    "Post-application information leakage from historical auxiliary tables has not been ruled out.",
+    "The perturbations do not retrain or recalibrate the model.",
+    "Subgroup comparisons are observational and can reflect baseline risk and different missingness rates.",
+    "No operational credit approval/rejection cutoff is known."
+  ],
+  "output_files": [
+    "applicant_prediction_changes.csv.gz",
+    "high_change_group_profiles.csv",
+    "high_change_numeric_profiles.csv",
+    "largest_prediction_changes_top50_per_scenario.csv",
+    "plots/abs_change_distributions.png",
+    "plots/baseline_risk_vs_delta_all_removed.png",
+    "plots/mean_abs_change_ci.png",
+    "plots/missing_data_sensitivity_boxplot.png",
+    "plots/subgroups_all_removed.png",
+    "robustness_scenario_summary.csv",
+    "subgroup_robustness.csv",
+    "subgroup_significance_tests.csv"
+  ]
+}
