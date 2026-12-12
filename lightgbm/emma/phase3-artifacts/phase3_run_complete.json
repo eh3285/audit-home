@@ -1,0 +1,140 @@
+{
+  "completed_utc": "2026-12-12T06:43:07.007395+00:00",
+  "status": "Completed Phase 3 frozen numerical perturbation audit",
+  "repository": "https://github.com/eh3285/audit-home.git",
+  "repository_revision": "4b9e0cf133f92c6985074c1bd727bf8972719a6f",
+  "phase0_source_blob": "a53f86b029f8cbd62745fdb05b5cfc0c517d57cb",
+  "preprocessing_source_cells": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "n_applicants": 307511,
+  "pilot": false,
+  "n_features": 486,
+  "n_models": 5,
+  "retrained": false,
+  "recomputed_shap": false,
+  "replay_max_abs_error": 9.974659986866641e-17,
+  "features": [
+    "AMT_INCOME_TOTAL",
+    "AMT_CREDIT",
+    "AMT_ANNUITY",
+    "AMT_GOODS_PRICE"
+  ],
+  "dependent_ratios": {
+    "AMT_INCOME_TOTAL": [
+      "APPS_ANNUITY_INCOME_RATIO",
+      "APPS_CREDIT_INCOME_RATIO",
+      "APPS_GOODS_INCOME_RATIO",
+      "APPS_CNT_FAM_INCOME_RATIO",
+      "APPS_INCOME_EMPLOYED_RATIO",
+      "APPS_INCOME_BIRTH_RATIO"
+    ],
+    "AMT_CREDIT": [
+      "APPS_ANNUITY_CREDIT_RATIO",
+      "APPS_GOODS_CREDIT_RATIO",
+      "APPS_CREDIT_INCOME_RATIO"
+    ],
+    "AMT_ANNUITY": [
+      "APPS_ANNUITY_CREDIT_RATIO",
+      "APPS_ANNUITY_INCOME_RATIO"
+    ],
+    "AMT_GOODS_PRICE": [
+      "APPS_GOODS_CREDIT_RATIO",
+      "APPS_GOODS_INCOME_RATIO"
+    ]
+  },
+  "steps": [
+    -0.05,
+    -0.01,
+    0.01,
+    0.05
+  ],
+  "primary_threshold": 0.1,
+  "thresholds": [
+    0.1,
+    0.2,
+    0.5
+  ],
+  "large_change_threshold": 0.05,
+  "secondary_change_threshold": 0.02,
+  "min_group_n": 100,
+  "seed": 67,
+  "batch_size": 8192,
+  "eligibility": "All four original monetary amounts finite and positive; annuity <= credit before and after each perturbation for that feature",
+  "eligible_counts": {
+    "AMT_INCOME_TOTAL": 307221,
+    "AMT_CREDIT": 307221,
+    "AMT_ANNUITY": 307221,
+    "AMT_GOODS_PRICE": 307221
+  },
+  "common_eligible": 307221,
+  "baseline_metrics": {
+    "roc_auc": 0.7958981748661821,
+    "average_precision": 0.2916650261300696,
+    "brier": 0.0653157887572827,
+    "log_loss": 0.23412573238818343
+  },
+  "versions": {
+    "python": "3.13.18",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6",
+    "lightgbm": "4.6.0"
+  },
+  "limitations": [
+    "No true lending cutoff; thresholds hypothetical",
+    "Conservative eligibility heuristic; not contractual feasibility",
+    "Fixed-model conditional comparisons, not causal discrimination",
+    "Early stopping used validation folds in Phase 0",
+    "Joint train/test preprocessing and potential historical timing leakage",
+    "Original outcomes cannot validate counterfactual lending outcomes"
+  ],
+  "output_files": [
+    "applicant_changes/AMT_ANNUITY_+1%.csv.gz",
+    "applicant_changes/AMT_ANNUITY_+5%.csv.gz",
+    "applicant_changes/AMT_ANNUITY_-1%.csv.gz",
+    "applicant_changes/AMT_ANNUITY_-5%.csv.gz",
+    "applicant_changes/AMT_CREDIT_+1%.csv.gz",
+    "applicant_changes/AMT_CREDIT_+5%.csv.gz",
+    "applicant_changes/AMT_CREDIT_-1%.csv.gz",
+    "applicant_changes/AMT_CREDIT_-5%.csv.gz",
+    "applicant_changes/AMT_GOODS_PRICE_+1%.csv.gz",
+    "applicant_changes/AMT_GOODS_PRICE_+5%.csv.gz",
+    "applicant_changes/AMT_GOODS_PRICE_-1%.csv.gz",
+    "applicant_changes/AMT_GOODS_PRICE_-5%.csv.gz",
+    "applicant_changes/AMT_INCOME_TOTAL_+1%.csv.gz",
+    "applicant_changes/AMT_INCOME_TOTAL_+5%.csv.gz",
+    "applicant_changes/AMT_INCOME_TOTAL_-1%.csv.gz",
+    "applicant_changes/AMT_INCOME_TOTAL_-5%.csv.gz",
+    "baseline_cohort.csv.gz",
+    "common_cohort_worst_case.csv.gz",
+    "common_cohort_worst_case_summary.csv",
+    "direction_asymmetry.csv",
+    "eligibility_by_group.csv",
+    "large_change_profiles.csv",
+    "largest_changes_top50.csv",
+    "paired_magnitude.csv",
+    "plots/absolute_change_boxplots.png",
+    "plots/bureau_group_mean_sensitivity.png",
+    "plots/common_cohort_group_crossings.png",
+    "plots/education_group_mean_sensitivity.png",
+    "plots/signed_changes.png",
+    "plots/tail_sensitivity.png",
+    "plots/threshold_crossings.png",
+    "predictive_validity.csv",
+    "risk_standardized_subgroups.csv",
+    "scenario_summary.csv",
+    "subgroup_mean_comparisons.csv",
+    "subgroup_sensitivity.csv",
+    "threshold_crossings.csv"
+  ]
+}
